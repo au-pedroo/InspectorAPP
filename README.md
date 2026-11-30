@@ -12,6 +12,10 @@ Aplicativo Android em Java para inspeções pré-turno de máquinas industriais,
 - Geração e exportação do QR de cada máquina em PNG e leitura pela câmera com ZXing. O conteúdo do QR deve ser o código exato da máquina cadastrada.
 - Percentual de itens conformes por setor e mês.
 
+## QR Code das máquinas
+
+No cadastro ou no painel de situação, abra o QR da máquina e salve a imagem em PNG. No menu do operador, leia o QR pela câmera para abrir a inspeção da máquina correspondente. Se o código for desconhecido, o app mostra um aviso e permite selecionar a máquina pela lista.
+
 ## Fotos das inspeções
 
 O operador tira uma foto com a câmera antes de enviar a inspeção. O app envia a imagem em JPEG, reduz fotos grandes quando necessário e exibe a foto no histórico e na revisão do supervisor. As inspeções antigas continuam disponíveis no histórico. Quem tem o link de entrega pode abrir a imagem no Cloudinary.

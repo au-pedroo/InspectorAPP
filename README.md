@@ -12,6 +12,14 @@ Aplicativo Android em Java para inspeções pré-turno de máquinas industriais,
 - Leitura de QR pelo Google Code Scanner. O conteúdo do QR deve ser o código exato da máquina cadastrada.
 - Percentual de itens conformes por setor e mês.
 
+## Fotos das inspeções
+
+O operador tira uma foto com a câmera antes de enviar a inspeção. O app envia a imagem em JPEG, reduz fotos grandes quando necessário e exibe a foto no histórico e na revisão do supervisor. As inspeções antigas continuam disponíveis no histórico. Quem tem o link de entrega pode abrir a imagem no Cloudinary.
+
+O `gradle.properties` do projeto define `cloudinaryCloudName` e `cloudinaryUploadPreset`. Para usar outro ambiente, informe as duas propriedades no `gradle.properties` do diretório pessoal do Gradle. O preset de upload deve ser do tipo *Unsigned*, aceitar imagens e impedir IDs públicos definidos pelo cliente.
+
+O envio exige a configuração do Cloudinary e uma foto válida. Use as regras atualizadas de `firestore.checklists.rules` no ambiente Firebase da equipe.
+
 ## Abrir e compilar
 
 1. Abra a pasta `2. APP/Inspecta` no Android Studio.

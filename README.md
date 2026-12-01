@@ -20,7 +20,7 @@ O Inspecta é um aplicativo Android em Java para registrar inspeções antes do 
 
 ## Telas do aplicativo
 
-![Painel, checklist, confirmação do envio, revisão de máquina, histórico e conformidade por setor](1.Documents/Prototipa%C3%A7%C3%A3o.pdf)
+![Painel, checklist, confirmação do envio, revisão de máquina, histórico e conformidade por setor](1.Documents/Slide%20App%20Inspector.pdf)
 
 As capturas foram extraídas do [vídeo da demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk). Veja também os [slides](1.Documents/Slide%20App%20Inspector.pdf) e o [protótipo](1.Documents/Prototipa%C3%A7%C3%A3o.pdf).
 
@@ -41,8 +41,8 @@ O operador deve tirar uma foto com a câmera para enviar cada inspeção. O apli
 
 Crie um preset de upload *Unsigned* para imagens no Cloudinary, com os formatos permitidos e a opção de impedir IDs públicos definidos pelo cliente. Informe o *Cloud name* e o nome do preset nas propriedades do Gradle:
 
-    	cloudinaryCloudName=kjmc7znj
-	cloudinaryUploadPreset=nuuvem
+    cloudinaryCloudName= kjmc7znj
+    cloudinaryUploadPreset= nuuvem
 
 Para configurar apenas no seu computador, use o arquivo gradle.properties no diretório pessoal do Gradle. Sem esses valores, o aplicativo bloqueia o envio de inspeções. Publique as regras atualizadas de firestore.checklists.rules antes de usar esta versão com o Firebase do projeto. O requisito vale para novos registros e as inspeções antigas continuam disponíveis no histórico.
 

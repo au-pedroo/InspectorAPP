@@ -1,100 +1,150 @@
-# InspectorAPP
-Aplicativo Android em Java para inspeções pré-turno de máquinas industriais, utilizando Firebase.
+# InspectorAPP — Inspecta
 
-## Recursos
+**Projeto 02 · Checklist Pré-Turno · TechInova**
 
-- Modelos de checklist por tipo de máquina, com itens críticos e não críticos, rascunho, publicação e versões anteriores.
-- Cadastro de máquinas com código, nome, setor e vínculo a um modelo compartilhado.
-- Formulário dinâmico, observação obrigatória para não conformidades e bloqueio persistente por falha crítica.
-- Painel diário com Liberada, Bloqueada e Sem inspeção, atualizado em tempo real e com filtro por situação.
-- Histórico com operador, data, respostas, observação e justificativa de liberação.
-- Cadastro e login por e-mail e senha, sessão persistente, recuperação de senha e saída.
-- Geração e exportação do QR de cada máquina em PNG e leitura pela câmera com ZXing. O conteúdo do QR deve ser o código exato da máquina cadastrada.
-- Percentual de itens conformes por setor e mês.
+Antes de operar uma máquina, a equipe precisa conferir proteções, botões de emergência e vazamentos. Em papel, essas verificações podem ser repetidas sem que uma falha tenha consequência. O Inspecta registra a inspeção pré-turno em um aplicativo Android em Java. Uma falha crítica bloqueia a máquina até que um supervisor registre a liberação justificada.
 
-## Fotos das inspeções
+## Integrantes
 
-O operador tira uma foto com a câmera antes de enviar a inspeção. O app envia a imagem em JPEG, reduz fotos grandes quando necessário e exibe a foto no histórico e na revisão do supervisor. As inspeções antigas continuam disponíveis no histórico. Quem tem o link de entrega pode abrir a imagem no Cloudinary.
+- [Pedro Augusto](https://github.com/au-pedroo)
+- [Miguel Silva Souza](https://github.com/MiguelSouza232)
+- [Vitor Messaggi](https://github.com/vitormessaggi)
+- [Vinicius Porcionato](https://github.com/ViniciusPorcionato)
 
-O `gradle.properties` do projeto define `cloudinaryCloudName` e `cloudinaryUploadPreset`. Para usar outro ambiente, informe as duas propriedades no `gradle.properties` do diretório pessoal do Gradle. O preset de upload deve ser do tipo *Unsigned*, aceitar imagens e impedir IDs públicos definidos pelo cliente.
+## Perfis e funcionalidades
 
-O envio exige a configuração do Cloudinary e uma foto válida. Use as regras atualizadas de `firestore.checklists.rules` no ambiente Firebase da equipe.
+| Perfil | O que pode fazer |
+| --- | --- |
+| Operador | Escolher a máquina pelo catálogo ou pelo QR Code, responder ao checklist, registrar observação e foto e consultar suas inspeções. |
+| Supervisor | Cadastrar máquinas, publicar e versionar modelos por tipo de máquina, acompanhar a situação diária, revisar bloqueios, consultar históricos e acompanhar a conformidade mensal por setor. |
 
-## Abrir e compilar
+O histórico preserva o operador, a data, os textos e as respostas do momento do envio. O indicador mensal calcula a proporção de respostas conformes no mês e setor selecionados e informa quantos registros antigos sem respostas completas ficaram fora do cálculo.
 
-1. Abra a pasta `2. APP/Inspecta` no Android Studio.
-2. Use JDK 25, conforme `gradle/gradle-daemon-jvm.properties`, e instale o SDK Android 36.
-3. Sincronize o Gradle. No aparelho, autorize a câmera ao abrir o leitor de QR ou ao anexar uma foto.
-4. Execute em Android 13 ou superior, conforme `minSdk 33`.
+No cadastro ou no painel de situação, o supervisor pode gerar e salvar em PNG o QR com o código da máquina. O operador pode abrir a inspeção pelo leitor ZXing no menu. Um código desconhecido exibe um aviso e mantém a seleção pela lista.
 
-Na pasta do aplicativo, os comandos são `gradlew.bat :app:assembleDebug` e `gradlew.bat :app:testDebugUnitTest`.
-O APK gerado fica em `app/build/outputs/apk/debug/app-debug.apk`.
+## Telas do aplicativo
+
+Capturas renderizadas a partir das telas Android com dados fictícios em ambiente de teste.
+
+| Login | Inspeção do operador | Visão do supervisor |
+| --- | --- | --- |
+| <img src="1.Documents/prints/login.png" width="230" alt="Login do Inspecta"> | <img src="1.Documents/prints/inspecao.png" width="230" alt="Checklist de uma prensa com itens críticos, respostas e campo de observação"> | <img src="1.Documents/prints/supervisor.png" width="230" alt="Visão do supervisor com totais, gestão, situação das máquinas e indicador"> |
+
+Veja também o [protótipo inicial](1.Documents/Prototipa%C3%A7%C3%A3o.pdf).
+
+## Como compilar
+
+1. Abra a pasta [`2. APP/Inspecta`](2.%20APP/Inspecta) no Android Studio.
+2. Instale o SDK Android 36 e o JDK 25 indicado em `gradle/gradle-daemon-jvm.properties`.
+3. Configure o Firebase conforme a seção abaixo e sincronize o Gradle.
+4. Use Android 13 ou superior. Autorize a câmera quando abrir o leitor de QR ou tirar a foto da inspeção.
+
+Na pasta do aplicativo, execute:
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+```
+
+No Linux ou macOS, use `./gradlew` com as mesmas tarefas. O APK de debug fica em `app/build/outputs/apk/debug/app-debug.apk`.
+
+O build de debug e os seis testes unitários passaram na versão auditada da branch de integração.
 
 ## Configurar Firebase
 
-1. No projeto Firebase da equipe, registre um aplicativo Android com o pacote `com.example.inspecta`.
-2. Baixe o arquivo de configuração e coloque em `2. APP/Inspecta/app/google-services.json`.
-3. Ative o provedor E-mail/senha no Firebase Authentication e crie o banco Cloud Firestore.
-4. Publique o conteúdo completo de `2. APP/Inspecta/firestore.checklists.rules` na aba Regras. Esse arquivo contém o serviço completo e é associado por `firebase.json`.
-5. Faça o cadastro das contas pelo aplicativo. Cada conta nova recebe `perfil = Pendente`.
-6. No console, defina `usuarios/{uid}.perfil` como `Operador` ou `Supervisor`. Somente o console administrativo define o perfil.
-7. Informe `nome` no mesmo documento. Teste os dois perfis em aparelhos ou emuladores separados.
+1. No projeto Firebase da equipe, registre um app Android com o pacote `com.example.inspecta`.
+2. Baixe `google-services.json` para `2. APP/Inspecta/app/google-services.json`. O arquivo é local e ignorado pelo Git.
+3. Ative o provedor **E-mail/senha** em Authentication e crie um banco Cloud Firestore.
+4. Publique as [regras](2.%20APP/Inspecta/firestore.checklists.rules) e os [índices](2.%20APP/Inspecta/firestore.indexes.json) no projeto da equipe. O [firebase.json](2.%20APP/Inspecta/firebase.json) reúne as referências usadas pela CLI.
+5. Cadastre as contas de demonstração pelo app. O cadastro cria `usuarios/{uid}` com `perfil: Pendente`. Um administrador deve definir `perfil` como `Operador` ou `Supervisor` e conferir o campo `nome` no console.
+6. Antes da apresentação, confirme que os dois perfis entram em aparelhos ou emuladores separados.
 
-Com a CLI do Firebase autenticada, a publicação das regras e dos índices pode ser feita por `firebase deploy --only firestore:rules,firestore:indexes --project ID_DO_PROJETO`, dentro de `2. APP/Inspecta`.
-A publicação das novas regras ainda precisa ser confirmada no ambiente da equipe.
+Com a CLI autenticada, execute a partir de `2. APP/Inspecta` usando o ID do ambiente de demonstração:
+
+```powershell
+firebase deploy --only firestore:rules,firestore:indexes --project ID_DO_PROJETO
+```
 
 ### Contas de demonstração
 
-| Perfil | Situação |
-|---|---|
-| Operador | E-mail de teste ainda não informado |
-| Supervisor | E-mail de teste ainda não informado |
+| Perfil | E-mail de teste |
+| --- | --- |
+| Operador | `operador@teste.com` |
+| Supervisor | `supervisor@teste.com` |
 
-As contas reais e as respectivas credenciais de teste devem ser definidas pela equipe antes da apresentação.
+Use as senhas compartilhadas pela equipe em canal privado. Confirme que as contas existem no projeto Firebase selecionado e que os perfis estão atribuídos antes da demonstração.
 
-### Arquivo de configuração no Git
+### Cloudinary
 
-Mantenha `app/google-services.json` no ambiente local. O Git ignora esse arquivo neste repositório.
+A versão com Cloudinary pede uma foto para enviar cada nova inspeção. A imagem é enviada em JPEG e fica disponível no histórico e na revisão do supervisor.
 
-## Organização dos dados
+O Gradle lê `cloudinaryCloudName` e `cloudinaryUploadPreset`. Para usar outro ambiente, defina as duas propriedades no `gradle.properties` pessoal do Gradle. O preset deve aceitar imagens em modo *Unsigned* e impedir IDs públicos definidos pelo cliente. A demonstração precisa usar as regras do Firestore da mesma versão do app.
+
+## Dados e regras de negócio
 
 | Coleção | Conteúdo |
-|---|---|
-| `usuarios/{uid}` | Nome e perfil definido administrativamente |
-| `users/{uid}` | Perfis anteriores, lidos por compatibilidade quando não existe perfil em `usuarios` |
-| `checklists/{id}` | Modelo, tipo de máquina, itens, índices críticos e estado de publicação |
-| `checklists/{id}/versoes/{id}` | Cópia do modelo antes de uma edição publicada |
-| `maquinas/{id}` | Código, nome, setor, tipo e identificador do modelo |
-| `inspecoes/{id}` | Máquina, operador, data, respostas, itens do momento da inspeção, falhas e liberação |
-| `bloqueiosMaquinas/{id}` | Referência à inspeção crítica que mantém a máquina bloqueada |
+| --- | --- |
+| `usuarios/{uid}` | Nome e perfil administrado no Firebase. |
+| `users/{uid}` | Perfis legados consultados por compatibilidade. |
+| `checklists/{id}` e `versoes/{id}` | Modelos, itens críticos e versões anteriores de modelos publicados. |
+| `maquinas/{id}` | Código, nome, setor, tipo e vínculo com o modelo. |
+| `inspecoes/{id}` | Máquina, operador, data, itens e respostas do envio, observação, foto e dados da liberação. |
+| `bloqueiosMaquinas/{id}` | Inspeção crítica que mantém a máquina bloqueada. |
 
-Os checklists anteriores continuam representando sua máquina original. Novas máquinas reutilizam um modelo pelo campo `checklistId`. Se um modelo for arquivado, as máquinas cadastradas continuam no catálogo, com o formulário indisponível. Bloqueios antigos continuam no painel até a revisão.
+Qualquer item não conforme exige observação preenchida. A falha crítica grava a inspeção e o bloqueio na mesma transação. Para liberar a máquina, o supervisor informa a justificativa e confirma a correção e a segurança. Um bloqueio pendente permanece na virada do dia. Sem bloqueio, a situação volta a **Sem inspeção** quando começa um novo dia sem registro. O app usa o fuso do aparelho para o dia e o mês.
 
-Inspeções antigas preservam os dados disponíveis. Elas não possuíam a lista completa de respostas, por isso o histórico identifica essa limitação e o indicador mensal informa quantas foram excluídas do cálculo.
+## Histórias, quadro e revisão
 
-## Regras de negócio
+O [GitHub Projects](https://github.com/users/au-pedroo/projects/2) reúne as histórias com responsáveis e as colunas **A fazer**, **Fazendo** e **Feito**. Cada issue contém seus critérios de aceite. O [histórico de PRs](https://github.com/au-pedroo/InspectorAPP/pulls?q=is%3Apr) registra as integrações e revisões.
 
-- Qualquer não conformidade exige observação preenchida. Espaços em branco não atendem à validação.
-- Falha crítica abre a inspeção e o bloqueio na mesma transação.
-- A liberação exige supervisor, justificativa, confirmação da correção e confirmação da segurança. A inspeção é atualizada e o bloqueio é removido na mesma transação.
-- Um bloqueio pendente tem prioridade sobre o registro de inspeção no dia e persiste na virada da data.
-- Sem bloqueio, uma máquina inspecionada no dia fica Liberada. Ao iniciar um novo dia sem inspeção, fica Sem inspeção.
-- O dia e o mês usam o fuso do aparelho. Os aparelhos de demonstração devem usar o mesmo fuso.
-- O indicador é `itens conformes / itens respondidos × 100`, por setor no mês escolhido. Todas as inspeções do período entram no cálculo quando possuem respostas completas.
+| História | Issue |
+| --- | --- |
+| Modelos reutilizáveis | [#1](https://github.com/au-pedroo/InspectorAPP/issues/1) |
+| Preenchimento da inspeção | [#2](https://github.com/au-pedroo/InspectorAPP/issues/2) |
+| Observação da não conformidade | [#3](https://github.com/au-pedroo/InspectorAPP/issues/3) |
+| Bloqueio e liberação | [#4](https://github.com/au-pedroo/InspectorAPP/issues/4) |
+| Painel diário | [#5](https://github.com/au-pedroo/InspectorAPP/issues/5) |
+| Histórico | [#6](https://github.com/au-pedroo/InspectorAPP/issues/6) |
+| QR Code | [#7](https://github.com/au-pedroo/InspectorAPP/issues/7) |
+| Indicador mensal | [#8](https://github.com/au-pedroo/InspectorAPP/issues/8) |
 
-## Validação e entrega
+Links adicionais: [Histórias de usuário](1.Documents/Historias_de_usuario.md), [checklist de implementação](1.Documents/Checklist_entrega.md) e [repositório de origem](https://github.com/vitormessaggi/InspectorApp). O checklist de implementação contém anotações de uma etapa anterior. A situação atual da entrega está na tabela abaixo.
 
-As histórias com critérios de aceite estão em [Histórias de usuário](1.Documents/Historias_de_usuario.md).
-O roteiro e o checklist da entrega estão em [Checklist de entrega](1.Documents/Checklist_entrega.md).
-Os testes automatizados de regras de negócio estão em `RegrasInspecaoTest.java`.
+O histórico comprova PRs de autoria e aprovações de outros integrantes para os quatro membros. O [PR #15](https://github.com/au-pedroo/InspectorAPP/pull/15) foi mesclado sem aprovação registrada. Os [PRs #15](https://github.com/au-pedroo/InspectorAPP/pull/15) e [#16](https://github.com/au-pedroo/InspectorAPP/pull/16) levaram Cloudinary e QR Code para `feature/hu05-painel`. Na conferência desta entrega, a integração dessas alterações na `main` estava pendente.
 
-Execute o build de debug e os testes unitários antes da entrega. Valide as regras e os critérios de aceite no ambiente da equipe.
+## Checklist da entrega do Projeto 02
 
-## Trabalho em equipe
+**Feito** indica evidência de implementação e validação local. **Parcial** indica implementação presente, com uma etapa de validação ou integração pendente.
 
-Cada história deve ter uma issue com responsável no GitHub Projects, nas colunas A fazer, Fazendo e Feito. Uma branch por história deve entrar por PR com referência à issue e aprovação de outro integrante. Revisões e aprovações precisam ser realizadas pelos integrantes.
+| ID | Requisito | Situação e evidência |
+| --- | --- | --- |
+| NC1 | Cadastro, login, sessão e saída | **Parcial.** Fluxos implementados. Falta confirmar o acesso e a sessão das duas contas no Firebase de demonstração. |
+| NC2 | Firestore e atualização automática | **Parcial.** Listeners presentes nas listas principais. Falta a execução simultânea em dois aparelhos com os dados da equipe. |
+| NC3 | Regras de segurança por perfil | **Parcial.** Regras versionadas e bloqueio/liberação já exercitados em emulador. Falta confirmar a versão publicada no Firebase da equipe. |
+| NC4 | Perfil administrado em `usuarios/{uid}` | **Feito.** O cadastro cria perfil pendente e a atribuição do papel é administrativa. |
+| NC5 | RecyclerView e estados vazios | **Feito.** Catálogo, painel e histórico têm listas e mensagens sem dados. |
+| NC6 | Formulários validados em português | **Feito.** Validação de campos nos formulários e testes das regras de inspeção. |
+| NC7 | Preservação ao girar a tela | **Parcial.** Há restauração do estado dos formulários e das tarefas de inspeção. Falta repetir o ensaio de rotação com preenchimento em andamento. |
+| NC8 | README, equipe, prints, Firebase e contas de teste | **Parcial.** README e capturas presentes, com `google-services.json` ignorado. A disponibilidade das contas de demonstração precisa de confirmação. |
+| C1 | Modelos por tipo com criticidade | **Parcial.** Cadastro, publicação e versionamento disponíveis. Falta ensaiar duas máquinas vinculadas ao mesmo modelo. |
+| C2 | Checklist dinâmico por máquina | **Parcial.** Formulário renderizado em teste e envio condicionado a respostas completas. Falta o ensaio de preenchimento e envio em aparelho. |
+| C3 | Observação obrigatória | **Parcial.** Validação na tela, na regra de negócio e no Firestore. Falta demonstrar a recusa com as regras do ambiente da equipe. |
+| C4 | Bloqueio e liberação pelo supervisor | **Parcial.** Fluxo e concorrência exercitados em emulador. Falta o ensaio com os dois perfis na versão da entrega. |
+| C5 | Situação diária por máquina | **Parcial.** Painel e regra de situação implementados. Falta demonstrar a atualização ao vivo e a virada do dia em dois aparelhos. |
+| C6 | Histórico por máquina | **Parcial.** Lista, detalhes, operador e data implementados. Falta conferir registros novos, antigos e estado vazio com os dados de demonstração. |
+
+Os complementos da entrega são foto no Cloudinary, seleção por QR e indicador mensal. A geração e a decodificação do QR passaram no teste unitário, com o encaminhamento do leitor testado separadamente. O upload real de foto e a conferência do indicador com dados da equipe ainda precisam de ensaio.
+
+## Roteiro para a apresentação
+
+1. No aparelho do supervisor, mostrar a situação de uma máquina sem inspeção.
+2. No aparelho do operador, selecionar a máquina, responder tudo como conforme, tirar a foto e enviar. Conferir **Liberada** no painel.
+3. Em outra máquina, marcar um item crítico como não conforme e tentar enviar sem observação. Mostrar a recusa.
+4. Preencher a observação e enviar. Conferir **Bloqueada** no painel.
+5. Como supervisor, revisar o registro, justificar e confirmar a liberação. Abrir o histórico e conferir operador, data e respostas.
+
+Para concluir a entrega acadêmica, disponibilize o APK de debug gerado da versão final, os slides em PDF e um link acessível ao vídeo da demonstração. Consulte [Releases](https://github.com/au-pedroo/InspectorAPP/releases) para os pacotes publicados.
 
 ## Referências técnicas
 
 - [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded)
-- [Condições das regras do Firestore](https://firebase.google.com/docs/firestore/security/rules-conditions)
+- [Regras de segurança do Cloud Firestore](https://firebase.google.com/docs/firestore/security/rules-conditions)

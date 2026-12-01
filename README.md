@@ -1,10 +1,28 @@
 # Inspecta — Checklist Pré-Turno
 
-Aplicativo Android em Java para registrar inspeções antes da operação de máquinas. O operador responde ao checklist e descreve não conformidades. Uma falha crítica bloqueia a máquina até que o supervisor registre a liberação justificada.
+Projeto 02 da atividade **TechInova: apps para o chão de fábrica**, da disciplina de Desenvolvimento de Aplicativos Móveis.
+
+O Inspecta é um aplicativo Android em Java para registrar inspeções antes do início do turno. O checklist em papel dificulta o acompanhamento de falhas e a identificação de quem inspecionou cada máquina. No Inspecta, a inspeção fica registrada no Firestore. Quando um item crítico recebe a resposta **Não conforme**, a máquina fica bloqueada até que um supervisor registre a liberação com justificativa.
 
 ## Equipe
 
-Vitor Messaggi é o integrante identificado no repositório. Os demais nomes do grupo ainda precisam ser informados.
+| Integrante | GitHub |
+| --- | --- |
+| Miguel Silva Souza | [@MiguelSouza232](https://github.com/MiguelSouza232) |
+| Pedro Augusto Marinho | [@au-pedroo](https://github.com/au-pedroo) |
+| Vinicius Porcionato | [@ViniciusPorcionato](https://github.com/ViniciusPorcionato) |
+| Vitor Piffer Messaggi | [@vitormessaggi](https://github.com/vitormessaggi) |
+
+## Perfis
+
+- **Operador.** Seleciona a máquina pelo catálogo ou QR Code, preenche o checklist, descreve as não conformidades e fotografa a inspeção antes do envio.
+- **Supervisor.** Cadastra modelos e máquinas, acompanha o painel diário, consulta o histórico e libera máquinas após registrar a justificativa e confirmar a correção e a segurança.
+
+## Telas do aplicativo
+
+![Painel, checklist, confirmação do envio, revisão de máquina, histórico e conformidade por setor](1.Documents/prints-inspecta.png)
+
+As capturas foram extraídas do [vídeo da demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk). Veja também os [slides](1.Documents/Slide%20App%20Inspector.pdf) e o [protótipo](1.Documents/Prototipa%C3%A7%C3%A3o.pdf).
 
 ## Recursos
 
@@ -23,8 +41,8 @@ O operador deve tirar uma foto com a câmera para enviar cada inspeção. O apli
 
 Crie um preset de upload *Unsigned* para imagens no Cloudinary, com os formatos permitidos e a opção de impedir IDs públicos definidos pelo cliente. Informe o *Cloud name* e o nome do preset nas propriedades do Gradle:
 
-    cloudinaryCloudName=kjmc7znj
-    cloudinaryUploadPreset=nuuvem
+    cloudinaryCloudName=SEU_CLOUD_NAME
+    cloudinaryUploadPreset=SEU_PRESET
 
 Para configurar apenas no seu computador, use o arquivo gradle.properties no diretório pessoal do Gradle. Sem esses valores, o aplicativo bloqueia o envio de inspeções. Publique as regras atualizadas de firestore.checklists.rules antes de usar esta versão com o Firebase do projeto. O requisito vale para novos registros e as inspeções antigas continuam disponíveis no histórico.
 
@@ -53,17 +71,16 @@ A publicação das novas regras ainda precisa ser confirmada no ambiente da equi
 
 ### Contas de demonstração
 
-| Perfil | Situação |
-|---|---|
-| Operador | operador@teste.com | teste123 |
-| Supervisor | supervisor@teste.com | teste123 |
+| Perfil | E-mail de exemplo |
+| --- | --- |
+| Operador | `operador@teste.com` |
+| Supervisor | `supervisor@teste.com` |
 
-As contas reais e as respectivas credenciais de teste devem ser definidas pela equipe antes da apresentação.
+A equipe precisa confirmar as contas ativas e disponibilizar as credenciais de demonstração ao avaliador pelo canal da disciplina.
 
 ### Arquivo de configuração no Git
 
-O `.gitignore` já inclui `app/google-services.json`. O arquivo continua rastreado no checkout atual porque a sessão de implementação não possui permissão de escrita na pasta `.git`.
-Para cumprir NC8, execute `git rm --cached -- "2. APP/Inspecta/app/google-services.json"` na raiz do repositório e inclua essa remoção no próximo commit. O comando mantém a cópia local usada pelo Android Studio.
+O arquivo `google-services.json` permanece na cópia local usada pelo Android Studio. A regra do `.gitignore` exclui esse arquivo do versionamento.
 
 ## Organização dos dados
 
@@ -91,17 +108,45 @@ Inspeções antigas preservam os dados disponíveis. Elas não possuíam a lista
 - O dia e o mês usam o fuso do aparelho. Os aparelhos de demonstração devem usar o mesmo fuso.
 - O indicador é `itens conformes / itens respondidos × 100`, por setor no mês escolhido. Todas as inspeções do período entram no cálculo quando possuem respostas completas.
 
-## Validação e entrega
+## Histórias de usuário e critérios de aceite (ES1)
 
-As histórias com critérios de aceite estão em `1.Documents/Historias_de_usuario.md`.
-O roteiro e o checklist da entrega estão em `1.Documents/Checklist_entrega.md`.
-Os testes automatizados de regras de negócio estão em `RegrasInspecaoTest.java`.
+| Requisito | História de usuário | Critérios de aceite |
+| --- | --- | --- |
+| [C1 · #1](https://github.com/au-pedroo/InspectorAPP/issues/1) | Como supervisor, quero criar modelos por tipo de máquina para reaproveitar os itens de inspeção. | Dado um modelo em edição, quando adiciono um item, então posso classificá-lo como crítico ou não crítico.<br>Dado um modelo publicado, quando duas máquinas são vinculadas a ele, então ambas usam os itens desse modelo. |
+| [C2 · #2](https://github.com/au-pedroo/InspectorAPP/issues/2) | Como operador, quero preencher o checklist da máquina para registrar a inspeção do turno. | Dada uma máquina com modelo, quando abro a inspeção, então o formulário exibe os itens correspondentes.<br>Dado um item sem resposta, quando tento enviar, então o app solicita a resposta. |
+| [C3 · #3](https://github.com/au-pedroo/InspectorAPP/issues/3) | Como operador, quero descrever a não conformidade para que o supervisor saiba o que deve ser corrigido. | Dado um item não conforme, quando tento enviar sem observação, então o app recusa o envio.<br>Quando preencho a observação, respondo aos itens e anexo a foto, então a inspeção pode ser registrada. |
+| [C4 · #4](https://github.com/au-pedroo/InspectorAPP/issues/4) | Como supervisor, quero que uma máquina com falha crítica seja bloqueada e que sua liberação fique registrada. | Dada uma falha crítica, quando o operador envia a inspeção, então a máquina aparece como bloqueada.<br>Dada uma máquina bloqueada, quando registro a justificativa e confirmo a correção e a segurança, então a máquina é liberada e a justificativa fica no histórico. |
+| [C5 · #5](https://github.com/au-pedroo/InspectorAPP/issues/5) | Como supervisor, quero acompanhar o estado das máquinas para identificar as que precisam de inspeção ou intervenção. | Dada uma máquina sem inspeção no dia e sem bloqueio, quando abro o painel, então ela aparece como **Sem inspeção**.<br>Dado o painel aberto, quando outro aparelho envia uma inspeção, então o estado é atualizado sem recarregar a tela. |
+| [C6 · #6](https://github.com/au-pedroo/InspectorAPP/issues/6) | Como supervisor, quero consultar o histórico por máquina para identificar quem a inspecionou e quando. | Dada uma máquina com inspeções, quando consulto seu histórico, então vejo os registros com operador e data.<br>Dado um registro com liberação, quando abro o detalhe, então vejo a justificativa registrada. |
 
-A compilação de debug foi verificada no Android Studio. Os quatro testes de lógica passaram. A publicação das regras, a execução dos critérios em dois aparelhos, os prints finais, a apresentação e o vídeo ainda precisam de validação no ambiente da equipe.
+Veja também o [documento de histórias de usuário](1.Documents/Historias_de_usuario.md).
 
-## Trabalho em equipe
+## Demonstração
 
-Cada história deve ter uma issue com responsável no GitHub Projects, nas colunas A fazer, Fazendo e Feito. Uma branch por história deve entrar por PR com referência à issue e aprovação de outro integrante. A sessão atual não alterou branches nem o índice Git devido à restrição de escrita em `.git`. Revisões e aprovações precisam ser realizadas pelos integrantes.
+Na gravação, o operador preenche um checklist, marca uma não conformidade, fotografa a inspeção e envia o registro. Também aparecem a revisão da máquina bloqueada, o histórico, o painel do supervisor e o indicador mensal.
+
+1. Abra o painel do supervisor e mostre uma máquina **Sem inspeção**.
+2. No aparelho do operador, faça uma inspeção com todos os itens conformes, tire a foto e envie. Confira a mudança para **Liberada**.
+3. Em outra máquina, marque um item crítico como **Não conforme** e tente enviar sem observação.
+4. Preencha a observação, tire a foto e envie. Confira a mudança para **Bloqueada** no painel.
+5. Como supervisor, justifique a liberação, confirme a correção e a segurança e grave a ação.
+6. Abra o histórico da máquina e apresente o operador, a data e a justificativa.
+
+## Organização do trabalho (ES2 e ES3)
+
+- **ES2.** O [quadro do GitHub Projects](https://github.com/users/au-pedroo/projects/2) reúne as colunas **A fazer**, **Fazendo** e **Feito**. As [issues fechadas](https://github.com/au-pedroo/InspectorAPP/issues?q=is%3Aissue+state%3Aclosed) registram as histórias e seus responsáveis.
+- **ES3.** O [histórico de pull requests](https://github.com/au-pedroo/InspectorAPP/pulls?q=is%3Apr+state%3Aclosed) inclui PRs aprovados de [Miguel](https://github.com/au-pedroo/InspectorAPP/pull/13), [Pedro](https://github.com/au-pedroo/InspectorAPP/pull/12), [Vinicius](https://github.com/au-pedroo/InspectorAPP/pull/17) e [Vitor](https://github.com/au-pedroo/InspectorAPP/pull/18). O [PR #15](https://github.com/au-pedroo/InspectorAPP/pull/15) foi mesclado sem revisão registrada. O fluxo do projeto prevê branch própria, referência à issue e revisão de outro integrante antes do merge.
+
+## Links da entrega
+
+| Entregável | Link ou situação |
+| --- | --- |
+| Código | [Projeto Android](2.%20APP/Inspecta/) |
+| APK de debug | Publicação da última versão ou anexo na plataforma de entrega a confirmar. [Releases](https://github.com/au-pedroo/InspectorAPP/releases) |
+| Slides em PDF | [Slide App Inspector.pdf](1.Documents/Slide%20App%20Inspector.pdf) |
+| Vídeo | [Demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk) |
+| Checklist CORE e núcleo comum | [Versão Markdown](1.Documents/Checklist_entrega.md). A versão Word pedida na entrega está pendente. |
+| Acesso do avaliador | Convite a confirmar nas [configurações do repositório](https://github.com/au-pedroo/InspectorAPP/settings/access). |
 
 ## Referências técnicas
 

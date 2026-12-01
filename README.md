@@ -137,17 +137,6 @@ Na gravação, o operador preenche um checklist, marca uma não conformidade, fo
 - **ES2.** O [quadro do GitHub Projects](https://github.com/users/au-pedroo/projects/2) reúne as colunas **A fazer**, **Fazendo** e **Feito**. As [issues fechadas](https://github.com/au-pedroo/InspectorAPP/issues?q=is%3Aissue+state%3Aclosed) registram as histórias e seus responsáveis.
 - **ES3.** O [histórico de pull requests](https://github.com/au-pedroo/InspectorAPP/pulls?q=is%3Apr+state%3Aclosed) inclui PRs aprovados de [Miguel](https://github.com/au-pedroo/InspectorAPP/pull/13), [Pedro](https://github.com/au-pedroo/InspectorAPP/pull/12), [Vinicius](https://github.com/au-pedroo/InspectorAPP/pull/17) e [Vitor](https://github.com/au-pedroo/InspectorAPP/pull/18). O [PR #15](https://github.com/au-pedroo/InspectorAPP/pull/15) foi mesclado sem revisão registrada. O fluxo do projeto prevê branch própria, referência à issue e revisão de outro integrante antes do merge.
 
-## Links da entrega
-
-| Entregável | Link ou situação |
-| --- | --- |
-| Código | [Projeto Android](2.%20APP/Inspecta/) |
-| APK de debug | Publicação da última versão ou anexo na plataforma de entrega a confirmar. [Releases](https://github.com/au-pedroo/InspectorAPP/releases) |
-| Slides em PDF | [Slide App Inspector.pdf](1.Documents/Slide%20App%20Inspector.pdf) |
-| Vídeo | [Demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk) |
-| Checklist CORE e núcleo comum | [Versão Markdown](1.Documents/Checklist_entrega.md). A versão Word pedida na entrega está pendente. |
-| Acesso do avaliador | Convite a confirmar nas [configurações do repositório](https://github.com/au-pedroo/InspectorAPP/settings/access). |
-
 ## Referências técnicas
 
 - [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded)

@@ -49,6 +49,20 @@
     <string name="checklist_sem_rascunhos">Nenhum rascunho salvo.</string>
     <string name="checklist_sem_resultados">Nenhum checklist corresponde à busca.</string>
     <string name="checklist_busca_hint">Nome do checklist, máquina ou código</string>
+    <string name="maquina_qr_titulo">QR Code da máquina</string>
+    <string name="maquina_qr_codigo">Código da máquina %1$s</string>
+    <string name="maquina_qr_imagem">QR Code da máquina %1$s</string>
+    <string name="maquina_qr_salvar">Salvar QR Code</string>
+    <string name="maquina_qr_salvando">Salvando o QR Code…</string>
+    <string name="maquina_qr_salvo">QR Code salvo em PNG.</string>
+    <string name="maquina_qr_erro_gerar">Não foi possível gerar o QR Code desta máquina.</string>
+    <string name="maquina_qr_erro_salvar">Não foi possível salvar o QR Code. Tente salvar em outra pasta.</string>
+    <string name="checklist_maquina_sem_modelo">O supervisor precisa publicar um modelo para esta máquina.</string>
+    <string name="checklist_qr_erro_leitor">Não foi possível iniciar a câmera para ler o QR Code.</string>
+    <string name="checklist_qr_enquadrar">Enquadre o QR Code da máquina.</string>
+    <string name="camera_permissao_necessaria">Autorize a câmera em Configurações do Android → Apps → Inspecta → Permissões.</string>
+    <string name="zxing_msg_camera_framework_bug">Não foi possível usar a câmera. Feche outros apps que estejam usando a câmera e tente novamente.</string>
+    <string name="checklist_qr_desconhecido">Nenhuma máquina corresponde a este QR. Selecione uma máquina pela lista.</string>
     <string name="checklist_publicados">Publicados</string>
     <string name="checklist_rascunhos">Rascunhos</string>
     <string name="checklist_total_aba">%1$s · %2$d</string>
@@ -122,4 +136,15 @@
         <item quantity="other">Mais %d itens críticos na revisão</item>
     </plurals>
     <string name="tipo_obrigatorio">Informe o tipo de máquina</string>
+    <string name="inspecao_foto_anexar">Anexar foto</string>
+    <string name="inspecao_foto_refazer">Tirar outra foto</string>
+    <string name="inspecao_foto_anexada">Foto anexada.</string>
+    <string name="inspecao_foto_obrigatoria">Tire uma foto para enviar o checklist.</string>
+    <string name="inspecao_foto_sem_configuracao">O envio de fotos está indisponível. Configure o Cloudinary para enviar o checklist.</string>
+    <string name="inspecao_foto_erro_camera">Não foi possível abrir a câmera deste dispositivo.</string>
+    <string name="inspecao_foto_ver">Ver foto</string>
+    <string name="inspecao_foto_erro_abrir">Não foi possível abrir a foto neste dispositivo.</string>
+    <string name="inspecao_foto_erro_leitura">Não foi possível salvar a foto. Tire outra foto.</string>
+    <string name="inspecao_foto_invalida">A foto não pôde ser preparada para o envio. Tire outra foto.</string>
+    <string name="inspecao_foto_erro_envio">Não foi possível enviar a foto. Verifique a conexão e tente novamente.</string>
 </resources>

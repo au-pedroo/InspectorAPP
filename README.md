@@ -20,9 +20,11 @@ O Inspecta é um aplicativo Android em Java para registrar inspeções antes do 
 
 ## Telas do aplicativo
 
-![Painel, checklist, confirmação do envio, revisão de máquina, histórico e conformidade por setor](1.Documents/Slide%20App%20Inspector.pdf)
+| Login | Checklist | Visão do supervisor |
+| --- | --- | --- |
+| <img src="1.Documents/prints/login.png" width="230" alt="Tela de login do Inspecta"> | <img src="1.Documents/prints/inspecao.png" width="230" alt="Formulário de inspeção com itens críticos"> | <img src="1.Documents/prints/supervisor.png" width="230" alt="Visão do supervisor com ações de gestão"> |
 
-As capturas foram extraídas do [vídeo da demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk). Veja também os [slides](1.Documents/Slide%20App%20Inspector.pdf) e o [protótipo](1.Documents/Prototipa%C3%A7%C3%A3o.pdf).
+As capturas mostram as telas do app renderizadas com dados fictícios. Veja também o [vídeo da demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk), os [slides da apresentação](DOCS/Apresentacao_Inspecta.pdf) e o [protótipo](1.Documents/Prototipa%C3%A7%C3%A3o.pdf).
 
 ## Recursos
 
@@ -119,7 +121,7 @@ Inspeções antigas preservam os dados disponíveis. Elas não possuíam a lista
 | [C5 · #5](https://github.com/au-pedroo/InspectorAPP/issues/5) | Como supervisor, quero acompanhar o estado das máquinas para identificar as que precisam de inspeção ou intervenção. | Dada uma máquina sem inspeção no dia e sem bloqueio, quando abro o painel, então ela aparece como **Sem inspeção**.<br>Dado o painel aberto, quando outro aparelho envia uma inspeção, então o estado é atualizado sem recarregar a tela. |
 | [C6 · #6](https://github.com/au-pedroo/InspectorAPP/issues/6) | Como supervisor, quero consultar o histórico por máquina para identificar quem a inspecionou e quando. | Dada uma máquina com inspeções, quando consulto seu histórico, então vejo os registros com operador e data.<br>Dado um registro com liberação, quando abro o detalhe, então vejo a justificativa registrada. |
 
-Veja também o [documento de histórias de usuário](1.Documents/Historias_de_usuario.md).
+Consulte também as [histórias e os critérios nas issues](https://github.com/au-pedroo/InspectorAPP/issues?q=is%3Aissue).
 
 ## Demonstração
 
@@ -131,6 +133,13 @@ Na gravação, o operador preenche um checklist, marca uma não conformidade, fo
 4. Preencha a observação, tire a foto e envie. Confira a mudança para **Bloqueada** no painel.
 5. Como supervisor, justifique a liberação, confirme a correção e a segurança e grave a ação.
 6. Abra o histórico da máquina e apresente o operador, a data e a justificativa.
+
+## Arquivos da entrega
+
+- [APK de debug](https://github.com/au-pedroo/InspectorAPP/releases/tag/entrega-debug-2026-12-01) para instalação em Android 13 ou superior.
+- [Slides da apresentação](DOCS/Apresentacao_Inspecta.pdf) em PDF.
+- [Checklist CORE e núcleo comum](DOCS/Checklist_CORE_Inspecta.docx) em Word.
+- [Vídeo da demonstração](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk) no Google Drive.
 
 ## Organização do trabalho (ES2 e ES3)
 

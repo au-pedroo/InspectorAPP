@@ -22,9 +22,9 @@ O Inspecta é um aplicativo Android em Java para registrar inspeções antes do 
 
 | Login | Checklist | Visão do supervisor |
 | --- | --- | --- |
-| <img src="DOCS/prints/login.png" width="230" alt="Tela de login do Inspecta"> | <img src="DOCS/prints/inspecao.png" width="230" alt="Formulário de inspeção com itens críticos"> | <img src="DOCS/prints/supervisor.png" width="230" alt="Visão do supervisor com ações de gestão"> |
+| <img src="1.Documents/prints/login.png" width="230" alt="Tela de login do Inspecta"> | <img src="1.Documents/prints/inspecao.png" width="230" alt="Formulário de inspeção com itens críticos"> | <img src="1.Documents/prints/supervisor.png" width="230" alt="Visão do supervisor com ações de gestão"> |
 
-As capturas mostram as telas do app renderizadas com dados fictícios. Veja também o [vídeo da demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk), os [slides da apresentação](DOCS/Apresentacao_Inspecta.pdf) e o [protótipo](DOCS/Prototipa%C3%A7%C3%A3o.pdf).
+As capturas mostram as telas do app renderizadas com dados fictícios. Veja também o [vídeo da demonstração no Google Drive](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk), os [slides da apresentação](1.Documents/Slide%20App%20Inspector.pdf) e o [protótipo](1.Documents/Prototipa%C3%A7%C3%A3o.pdf).
 
 ## Recursos
 
@@ -137,8 +137,8 @@ Na gravação, o operador preenche um checklist, marca uma não conformidade, fo
 ## Arquivos da entrega
 
 - [APK de debug](https://github.com/au-pedroo/InspectorAPP/releases/tag/entrega-debug-2026-12-01) para instalação em Android 13 ou superior.
-- [Slides da apresentação](DOCS/Apresentacao_Inspecta.pdf) em PDF.
-- [Checklist CORE e núcleo comum](DOCS/Checklist_CORE_Inspecta.docx) em Word.
+- [Slides da apresentação](1.Documents/Slide%20App%20Inspector.pdf) em PDF.
+- [Checklist CORE e núcleo comum](1.Documents/Checklist_CORE_Inspecta.docx) em Word. Esta é a versão da entrega. O PDF na mesma pasta registra a revisão anterior.
 - [Vídeo da demonstração](https://drive.google.com/file/d/1xk8R3tXscQJ_nnH-p15mQs_mTnWTQjzQ/view?usp=drivesdk) no Google Drive.
 
 ## Organização do trabalho (ES2 e ES3)
